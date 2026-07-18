@@ -1,0 +1,8 @@
+flask==2.3.2
+flask-cors==3.0.10
+openai>=1.12.0
+whisper-openai>=20230314
+yt-dlp>=2023.11.16
+ffmpeg-python>=0.2.0
+python-dotenv>=1.0.0
+torch>=2.3.0
