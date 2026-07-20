@@ -384,7 +384,7 @@ class ViralShortsGenerator:
                     os.remove(temp_path)
                 except:
                     pass
-
+        # the following function is process the video by fetching it and then crop it as per ratio of shorts
     def _process_video(self, input_path: str, output_path: str, vertical: bool = False, quality: str = "720p"):
         """
         Process the video: crop/scale for vertical if needed, encode with selected quality.
