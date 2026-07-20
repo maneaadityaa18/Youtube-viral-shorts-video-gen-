@@ -1,4 +1,4 @@
-# app.py (updated)
+
 from flask import Flask, request, jsonify, send_file, after_this_request, g
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -99,7 +99,7 @@ def _process_single_clip(clip_data: dict, output_dir: str, quality: str) -> dict
     if not clip_data.get('url'):
         return {
             'status': 'error',
-            'message': 'Missing video URL in clip data'
+            'message': 'Missing video URL in clip data please check it again and re-enter '
         }
 
     for attempt in range(app.config['MAX_RETRIES']):
@@ -228,7 +228,7 @@ def _handle_multi_clips(result: dict) -> jsonify:
         if not result.get("clips"):
             return jsonify({
                 "status": "error",
-                "message": "No clips available for processing",
+                "message": "there is No clips available for processing",
                 "video_duration": result.get('video_duration', 0),
                 "request_id": g.get('request_id', '')
             }), 400
@@ -302,7 +302,7 @@ def _handle_multi_clips(result: dict) -> jsonify:
 def _handle_single_format(result: dict) -> send_file:
     file_path = result.get("path", result["clips"][0]["path"] if "clips" in result else None)
     if not file_path or not os.path.exists(file_path):
-        logger.error("Output file not found")
+        logger.error("Output file is not found")
         return jsonify({
             "status": "error",
             "message": "File not found",
@@ -314,7 +314,7 @@ def _handle_single_format(result: dict) -> send_file:
         try:
             os.remove(file_path)
         except Exception as e:
-            logger.warning(f"Failed to cleanup file: {str(e)}")
+            logger.warning(f"Sorry! failed to clean the file: {str(e)}")
         return response
 
     response = send_file(
